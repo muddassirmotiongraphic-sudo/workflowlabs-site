@@ -16,6 +16,8 @@ const csp = [
 ].join('; ');
 
 const nextConfig: NextConfig = {
+  // Self-contained server build: required by Hostinger's Node.js hosting, harmless on Vercel.
+  output: 'standalone',
   poweredByHeader: false,
   images: { formats: ['image/avif', 'image/webp'], dangerouslyAllowSVG: true, contentDispositionType: 'attachment', contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;" },
   experimental: { serverActions: { bodySizeLimit: '50mb' } },
